@@ -34,3 +34,8 @@ export function extractStoragePath(bucket: string, urlOrPath: string | null | un
 
   return decodeURIComponent(urlOrPath.slice(idx + marker.length).split('?')[0]);
 }
+
+
+console.log("Supabase URL exists:", !!supabaseUrl);
+console.log("Supabase Key exists:", !!supabaseAnonKey);
+console.log("Supabase URL:", supabaseUrl);
