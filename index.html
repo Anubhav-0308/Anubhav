@@ -10,7 +10,7 @@
     />
     <meta
       name="keywords"
-      content="Anubhav Kanthariya, Software Engineer, AI ML Developer, Full-Stack Developer, Android Developer, Python, React, Supabase, Portfolio"
+      content="Anubhav Kanthariya, Software Engineer, AI ML Developer, Full-Stack Developer, Android Developer, Python, React, Portfolio"
     />
     <meta name="author" content="Anubhav Kanthariya" />
 
@@ -30,7 +30,11 @@
       content="Explore the portfolio of Anubhav Kanthariya, a software engineering student interested in Artificial Intelligence, Machine Learning, Full-Stack Development and Android Development."
     />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%230D0D0D'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' stroke='%23FF6422' stroke-opacity='0.55' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F5F5F5' font-family='system-ui,-apple-system,sans-serif' font-size='26' font-weight='700' letter-spacing='-1'%3EAK%3C/text%3E%3C/svg%3E"
+    />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -59,9 +63,509 @@
         }
       })();
     </script>
+
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <header class="font-modern site-header">
+      <nav aria-label="Primary Navigation" class="container navbar">
+        <a href="#home" class="brand-link">
+          <span>Anubhav.</span>
+        </a>
+
+        <div id="nav-links" class="nav-links"></div>
+
+        <div class="nav-controls">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light mode"
+            title="Switch to light mode"
+            class="icon-btn"
+          ></button>
+
+          <a id="nav-hire-btn" href="#contact" class="btn btn-accent btn-accent-sm nav-hire-btn">
+            <span>Hire Me</span>
+            <span id="nav-hire-icon"></span>
+          </a>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-navigation-menu"
+            aria-label="Open navigation menu"
+            class="icon-btn mobile-menu-btn"
+          ></button>
+        </div>
+      </nav>
+
+      <div id="mobile-navigation-menu" class="mobile-menu is-hidden">
+        <div class="container mobile-menu-inner">
+          <div id="mobile-nav-links" style="display:flex;flex-direction:column;gap:0.25rem"></div>
+          <a id="mobile-hire-btn" href="#contact" class="btn btn-accent mobile-hire-btn">
+            <span>Hire Me</span>
+            <span id="mobile-hire-icon"></span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="home" class="font-modern hero-section">
+        <div aria-hidden="true" class="hero-glow"></div>
+
+        <div class="container hero-grid">
+          <div class="hero-left">
+            <div class="hero-badge">
+              <span>Currently building projects &amp; learning AI/ML</span>
+            </div>
+
+            <h1 class="hero-title">
+              Hello, I&apos;m <span class="text-accent">Anubhav Kanthariya</span>
+            </h1>
+
+            <div class="hero-role-wrap">
+              <p id="hero-role" class="hero-role">Software Engineer</p>
+            </div>
+
+            <p class="hero-intro">
+              Building practical, user-focused software across full-stack web applications, Android,
+              and applied machine learning.
+            </p>
+
+            <div id="hero-interests" class="pill-list"></div>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">
+                <span>View My Projects</span>
+                <span id="hero-projects-icon"></span>
+              </a>
+
+              <button id="hero-resume-btn" type="button" class="btn btn-outline">
+                <span id="hero-resume-icon"></span>
+                <span id="hero-resume-label">Download Resume</span>
+              </button>
+            </div>
+
+            <div id="hero-socials" class="hero-socials"></div>
+
+            <div class="hero-stats">
+              <div>
+                <p id="stat-projects" class="stat-value">2</p>
+                <p class="stat-label">Published Projects</p>
+              </div>
+              <div>
+                <p id="stat-skills" class="stat-value">21</p>
+                <p class="stat-label">Core Technologies</p>
+              </div>
+              <div>
+                <p id="stat-certs" class="stat-value">4</p>
+                <p class="stat-label">Certifications</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="photo-outer">
+              <div aria-hidden="true" class="photo-glow"></div>
+              <div class="photo-frame">
+                <img
+                  id="hero-photo"
+                  src="./anubhav-profile.jpg"
+                  alt="Anubhav Kanthariya portrait photograph"
+                  loading="eager"
+                  class="photo-img"
+                />
+                <div id="hero-photo-fallback" class="photo-fallback is-hidden">
+                  <div class="photo-monogram">AK</div>
+                  <p class="photo-fallback-name">Anubhav Kanthariya</p>
+                  <p class="photo-fallback-note">
+                    Add your portrait photograph at
+                    <code class="font-mono text-accent">anubhav-profile.jpg</code>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="section section-alt">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <p class="section-eyebrow font-mono">About Me</p>
+            <h2 class="section-title">Engineering practical software with curiosity and precision</h2>
+            <p id="about-summary" class="section-desc"></p>
+          </div>
+
+          <div class="about-grid">
+            <div class="surface-card about-narrative" data-reveal>
+              <h3 class="card-heading">Background &amp; Direction</h3>
+              <div id="about-paragraphs" class="narrative-copy"></div>
+
+              <div class="about-interests">
+                <p class="subheading-label">Core Areas of Interest</p>
+                <div id="about-interests" class="accent-pills"></div>
+              </div>
+            </div>
+
+            <div id="about-highlights" class="highlights-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="section section-primary">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <p class="section-eyebrow font-mono">Technical Skills</p>
+            <h2 class="section-title">Technologies and tools I work with</h2>
+            <p class="section-desc">
+              Core technologies across programming languages, web stacks, databases, AI/ML,
+              mobile, and engineering tools.
+            </p>
+          </div>
+
+          <div id="skills-grid" class="cards-grid-3 skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="section section-alt">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <p class="section-eyebrow font-mono">Projects</p>
+            <h2 class="section-title">Selected engineering work</h2>
+            <p class="section-desc">
+              Explore deployed applications, architecture notes, and technical details. Search by
+              keyword or filter by tag.
+            </p>
+          </div>
+
+          <div class="projects-toolbar">
+            <div
+              id="project-filter-tabs"
+              role="tablist"
+              aria-label="Filter projects by tag"
+              class="filter-tabs"
+            ></div>
+
+            <div class="search-wrap">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="w-4 search-icon"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                id="project-search"
+                type="search"
+                placeholder="Search projects or tech..."
+                aria-label="Search projects"
+                class="search-input"
+              />
+              <button
+                id="project-search-clear"
+                type="button"
+                aria-label="Clear search"
+                class="search-clear is-hidden"
+              >
+                <span id="projects-search-clear-icon"></span>
+              </button>
+            </div>
+          </div>
+
+          <div id="projects-empty" class="surface-card empty-state is-hidden">
+            <div id="projects-empty-icon" class="icon-box icon-box-lg"></div>
+            <h3 class="empty-title">No matching projects found</h3>
+            <p id="projects-empty-desc" class="empty-desc"></p>
+            <button id="projects-reset-btn" type="button" class="btn btn-secondary" style="margin-top:1.25rem">
+              Reset Filters
+            </button>
+          </div>
+
+          <div id="projects-grid" class="cards-grid-3"></div>
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section id="experience" class="section section-primary">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <p class="section-eyebrow font-mono">Experience</p>
+            <h2 class="section-title">Journey &amp; Engineering Growth</h2>
+            <p class="section-desc">Practical experience, internships, and collaborative building.</p>
+          </div>
+
+          <div id="experience-content"></div>
+        </div>
+      </section>
+
+      <!-- Education Section -->
+      <section id="education" class="section section-alt">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <p class="section-eyebrow font-mono">Education</p>
+            <h2 class="section-title">Academic Foundation</h2>
+            <p class="section-desc">
+              Verified degree, university, college, and coursework supporting my software engineering
+              and AI/ML journey.
+            </p>
+          </div>
+
+          <div id="education-list" class="timeline"></div>
+        </div>
+      </section>
+
+      <!-- Certifications Section -->
+      <section id="certifications" class="section section-primary">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <p class="section-eyebrow font-mono">Certifications &amp; Achievements</p>
+            <h2 class="section-title">Verified Credentials &amp; Learning</h2>
+            <p class="section-desc">
+              Verified technical certifications, courses, and competition achievements.
+            </p>
+          </div>
+
+          <div id="certs-grid" class="cards-grid-3"></div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section section-alt">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <p class="section-eyebrow font-mono">Contact</p>
+            <h2 class="section-title">Let&apos;s connect and build something useful</h2>
+            <p class="section-desc">
+              Have a project idea, internship opportunity, or question? Send a message directly or
+              reach out via email or GitHub.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-left" data-reveal>
+              <div class="surface-card contact-channels-card">
+                <h3 class="card-heading">Direct Channels</h3>
+                <p class="contact-lead">
+                  Fill out the form to send a message directly to Anubhav&apos;s email inbox, or
+                  connect through any of the channels below.
+                </p>
+
+                <div class="channel-list">
+                  <div class="email-row">
+                    <a id="contact-email-link" href="mailto:anubhavkanthariya@gmail.com" class="email-link">
+                      <span class="social-badge">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          class="w-4"
+                        >
+                          <rect width="20" height="16" x="2" y="4" rx="2" />
+                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                      </span>
+                      <span id="contact-email-text" class="email-text"></span>
+                    </a>
+                    <button
+                      id="copy-email-btn"
+                      type="button"
+                      aria-label="Copy email address"
+                      class="copy-btn"
+                    ></button>
+                  </div>
+
+                  <div id="contact-channels" style="display:flex;flex-direction:column;gap:0.75rem"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-card contact-form-card" data-reveal>
+              <form id="contact-form" noValidate class="contact-form">
+                <div class="is-hidden" aria-hidden="true">
+                  <label for="website-field">Website</label>
+                  <input id="website-field" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="form-two-col">
+                  <div>
+                    <label for="contact-fullName" class="field-label">
+                      Full Name <span class="required-star">*</span>
+                    </label>
+                    <input
+                      id="contact-fullName"
+                      name="fullName"
+                      type="text"
+                      required
+                      maxlength="120"
+                      placeholder="Your full name"
+                      aria-invalid="false"
+                      class="field-input"
+                    />
+                    <p id="error-fullName" class="field-error is-hidden"></p>
+                  </div>
+
+                  <div>
+                    <label for="contact-email" class="field-label">
+                      Email Address <span class="required-star">*</span>
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      maxlength="254"
+                      placeholder="you@example.com"
+                      aria-invalid="false"
+                      class="field-input"
+                    />
+                    <p id="error-email" class="field-error is-hidden"></p>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-subject" class="field-label">
+                    Subject <span class="required-star">*</span>
+                  </label>
+                  <input
+                    id="contact-subject"
+                    name="subject"
+                    type="text"
+                    required
+                    maxlength="200"
+                    placeholder="Project inquiry, collaboration, or opportunity"
+                    aria-invalid="false"
+                    class="field-input"
+                  />
+                  <p id="error-subject" class="field-error is-hidden"></p>
+                </div>
+
+                <div>
+                  <div class="field-label-row">
+                    <label for="contact-message" class="field-label">
+                      Message <span class="required-star">*</span>
+                    </label>
+                    <span id="contact-msg-count" class="char-counter font-mono">0 / 3000</span>
+                  </div>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="5"
+                    required
+                    maxlength="3000"
+                    placeholder="Write your message here (minimum 10 characters)..."
+                    aria-invalid="false"
+                    class="field-textarea"
+                  ></textarea>
+                  <p id="error-message" class="field-error is-hidden"></p>
+                </div>
+
+                <div id="contact-status" role="status" class="status-box is-hidden"></div>
+
+                <button id="contact-submit-btn" type="submit" class="btn btn-accent submit-btn">
+                  <span id="contact-submit-icon"></span>
+                  <span id="contact-submit-label">Send Message</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-name">Anubhav Kanthariya</p>
+          <p id="footer-copy" class="footer-copy"></p>
+        </div>
+
+        <div id="footer-socials" class="footer-socials"></div>
+      </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div
+      id="project-modal"
+      class="modal-backdrop is-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-modal-title"
+    >
+      <div class="surface-card modal-panel modal-panel-lg">
+        <button
+          id="project-modal-close"
+          type="button"
+          aria-label="Close project details"
+          class="modal-close-sticky"
+        ></button>
+        <div id="project-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Resume Fallback Modal -->
+    <div
+      id="resume-modal"
+      class="modal-backdrop is-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resume-fallback-title"
+    >
+      <div class="surface-card modal-panel modal-panel-md">
+        <button
+          id="resume-modal-close"
+          type="button"
+          data-close-resume
+          aria-label="Close resume notice"
+          class="modal-close-abs"
+        ></button>
+
+        <div id="resume-modal-icon" class="icon-box"></div>
+
+        <h3 id="resume-fallback-title" class="card-heading" style="margin-top:1rem">
+          Resume PDF Not Uploaded Yet
+        </h3>
+        <p class="highlight-desc" style="margin-top:0.5rem">
+          The resume PDF is currently unavailable for direct download. You can request Anubhav&apos;s
+          latest resume via email or the contact form below.
+        </p>
+
+        <div class="resume-note-box">
+          <p style="font-weight:600;color:var(--text-primary)">Setup Note:</p>
+          <p style="margin-top:0.25rem">
+            Place your PDF resume at
+            <code class="font-mono text-accent">Anubhav_Kanthariya_Resume.pdf</code>
+            or update <code class="font-mono text-accent">resumeLocalPath</code> in
+            <code class="font-mono">script.js</code>.
+          </p>
+        </div>
+
+        <div class="modal-footer-btns">
+          <a href="#contact" data-close-resume class="btn btn-accent flex-1-btn">
+            Request via Contact
+          </a>
+          <button type="button" data-close-resume class="btn btn-secondary">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
