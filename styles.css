@@ -2274,3 +2274,292 @@ svg {
     transition: none;
   }
 }
+
+/* =========================================================
+   MOBILE RESPONSIVENESS PATCH
+   Added: 13 Dec 2026
+   Keeps the existing desktop styling and improves narrow screens.
+   ========================================================= */
+
+/* Prevent grid/flex children and long text from widening the page. */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-width: 320px;
+}
+
+main,
+section,
+header,
+footer,
+.container {
+  min-width: 0;
+  max-width: 100%;
+}
+
+img,
+video,
+iframe,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+a,
+button,
+label,
+span {
+  overflow-wrap: anywhere;
+}
+
+.container {
+  width: 100%;
+}
+
+/* Flex and grid layouts must be allowed to shrink on phones. */
+.hero-grid,
+.about-grid,
+.highlights-grid,
+.cards-grid-3,
+.contact-grid,
+.form-two-col,
+.skill-items-grid,
+.edu-subgrid,
+.footer-inner,
+.hero-actions,
+.hero-socials,
+.footer-socials {
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  main {
+    padding-top: 4rem;
+  }
+
+  .section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .hero-section {
+    padding-top: 1.25rem;
+    padding-bottom: 2.75rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .hero-left,
+  .hero-right {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero-title {
+    max-width: 100%;
+    font-size: clamp(1.85rem, 8vw, 2.35rem);
+    line-height: 1.16;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-intro,
+  .section-desc,
+  .narrative-copy,
+  .highlight-desc,
+  .card-desc,
+  .modal-copy,
+  .modal-box-copy {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-badge {
+    letter-spacing: 0.08em;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.625rem;
+  }
+
+  .hero-actions .btn {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .hero-socials,
+  .footer-socials {
+    flex-wrap: wrap;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.625rem;
+    overflow-wrap: anywhere;
+  }
+
+  .photo-outer {
+    width: min(100%, 280px);
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 7vw, 2rem);
+    line-height: 1.25;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-narrative,
+  .contact-channels-card,
+  .contact-form-card,
+  .edu-card {
+    min-width: 0;
+    padding: 1rem;
+  }
+
+  .contact-form,
+  .form-two-col,
+  .contact-form-card form {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .form-two-col {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .field-input,
+  .field-textarea,
+  .search-input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .submit-btn {
+    width: 100%;
+    max-width: 100%;
+    align-self: stretch;
+    white-space: normal;
+  }
+
+  .email-row,
+  .channel-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .email-link {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .footer-inner {
+    align-items: flex-start;
+  }
+
+  .footer-socials {
+    gap: 0.5rem;
+  }
+
+  .modal-backdrop {
+    padding: 0.5rem;
+  }
+
+  .modal-panel {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92vh;
+    padding: 1rem;
+  }
+
+  .modal-actions,
+  .modal-footer-btns {
+    flex-wrap: wrap;
+  }
+}
+
+/* Extra-small phones (320–380px). */
+@media (max-width: 380px) {
+  .container {
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
+  }
+
+  .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-stats {
+    gap: 0.375rem;
+  }
+
+  .stat-value {
+    font-size: 1.125rem;
+  }
+
+  .stat-label {
+    font-size: 0.6rem;
+  }
+}
+
+/* Tablet layouts: preserve the original design while preventing overflow. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-grid,
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-right {
+    justify-content: center;
+  }
+
+  .hero-left {
+    width: 100%;
+  }
+
+  .contact-grid {
+    gap: 1.5rem;
+  }
+}
